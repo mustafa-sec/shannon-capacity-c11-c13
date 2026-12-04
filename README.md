@@ -1,5 +1,7 @@
 # Pure Lean 4 Shannon capacity lower bounds for C11 and C13
 
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24837456.svg)](https://doi.org/10.5281/zenodo.24837456)
+
 Mustafa Ahmed · Independent Researcher · December 4, 2026 · v1.0.0
 
 An independent set of size S in the D-fold strong power of an odd cycle establishes the Shannon capacity lower bound S^(1/D). The two standalone Lean 4.36.0 certificates in this repository improve the strongest public lower bounds located as of December 4, 2026 for C11 and C13. Both results are strict lower bounds while the exact capacities Theta(C11) and Theta(C13) remain open. The displayed upper endpoints enclose the roots of our constructed codes and do not bound the unknown capacities. [Preprint](paper/main.pdf) · [LaTeX source](paper/main.tex)

@@ -8,6 +8,7 @@ authors:
     affiliation: Independent Researcher
     orcid: "https://orcid.org/0009-0006-7874-8328"
 version: "1.0.0"
+doi: 10.5281/zenodo.24837456
 date-released: 2026-12-04
 license: MIT
 repository-code: "https://github.com/mustafa-sec/shannon-capacity-c11-c13"
