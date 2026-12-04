@@ -1,0 +1,6 @@
+name = "C11C13Bounds"
+version = "1.0.0"
+defaultTargets = ["C11C13"]
+
+[[lean_lib]]
+name = "C11C13"

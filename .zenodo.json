@@ -1,0 +1,31 @@
+{
+  "title": "Pure Lean 4 Shannon capacity lower bounds for C11 and C13",
+  "upload_type": "software",
+  "description": "Standalone zero-Mathlib Lean 4.36.0 kernel certificates, raw JSON witnesses, an independent Python verifier, and a preprint establishing improved lower bounds on the Shannon capacity of C11 (dimension 219) and C13 (dimension 540).",
+  "creators": [
+    {
+      "name": "Ahmed, Mustafa",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0006-7874-8328"
+    }
+  ],
+  "license": "MIT",
+  "access_right": "open",
+  "language": "eng",
+  "version": "1.0.0",
+  "keywords": [
+    "Shannon capacity",
+    "zero-error information theory",
+    "odd cycles",
+    "strong graph product",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mustafa-sec/shannon-capacity-c11-c13",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

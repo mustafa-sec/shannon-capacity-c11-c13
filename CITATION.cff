@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software when using the Lean 4 certificates, witnesses, or verifier."
+title: "Pure Lean 4 Shannon capacity lower bounds for C11 and C13"
+type: software
+authors:
+  - given-names: Mustafa
+    family-names: Ahmed
+    affiliation: Independent Researcher
+    orcid: "https://orcid.org/0009-0006-7874-8328"
+version: "1.0.0"
+date-released: 2026-12-04
+license: MIT
+repository-code: "https://github.com/mustafa-sec/shannon-capacity-c11-c13"
+keywords:
+  - Shannon capacity
+  - zero-error codes
+  - odd cycles
+  - C11
+  - C13
+  - strong graph product
+  - Lean 4
+  - formal verification
