@@ -4,18 +4,20 @@ Standalone zero-dependency exact integer verifier for the C11 (D=219) and C13 (D
 Shannon capacity lower-bound witnesses and Lean 4.36.0 certificate literals.
 
 Uses only the Python 3 standard library. Independently checks:
-  1. Physical independence and typed separation of all 302 base words in C_11^3.
+  1. Physical independence and typed separation of all 302 typed base entries
+     (282 distinct physical words across cells) in C_11^3.
   2. Exact quotient C_13^6 / Lambda_2 fiber bijection (169 independent words per fiber),
      the 483-element conflict set (out of 729 offsets in {-1, 0, 1}^6) and its
-     28,078-element complement, and zero conflicts across all 752 base syndromes.
+     28,078-element complement, and zero conflicts across all 752 typed base syndrome
+     entries (746 distinct syndromes across cells).
   3. Inside and cross-cell admissibility of every 58-type substitution rule in both JSON witnesses.
   4. Exact arbitrary-precision integer cardinality propagation through both DAGs.
   5. Exhaustive pairwise separation of every terminal 4-tuple.
   6. Exact 20-place and 24-place integer root enclosures.
   7. Strict cross-power integer inequalities against all three pinned public comparators
      (PR #428 M_428 and Protti R10 for C11, and Inan for C13).
-  8. Exact byte-for-digit agreement between the JSON witnesses and Lean literals in
-     lean/C11C13/CertC11.lean and lean/C11C13/CertC13.lean.
+  8. Exact byte-for-digit agreement between the JSON-derived values and selected scalar
+     Lean definitions in lean/C11C13/CertC11.lean and lean/C11C13/CertC13.lean.
 """
 import hashlib
 import itertools
@@ -25,7 +27,8 @@ import sys
 import time
 from pathlib import Path
 
-sys.set_int_max_str_digits(0)
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(0)
 
 # Exact 58-type alphabet (Protti Fin 58 refinement of the BPZ 7-letter port algebra)
 FAM = [0] * 8 + [1] * 2 + [2] * 8 + [3] * 8 + [4] * 16 + [5] * 8 + [6] * 8
@@ -115,7 +118,12 @@ def verify_base_c11():
     assert {k: w0[k] for k in range(58) if w0[k]} == {
         1: 127, 3: 9, 5: 9, 9: 142, 17: 3, 23: 3, 39: 3, 49: 3, 57: 3
     }
-    print("[PASS] C_11^3 physical base: 302 words across 9 active types, 0 inside or cross conflicts")
+    distinct_words = len({w for nums in C11_BASE_RAW.values() for w in nums})
+    assert distinct_words == 282
+    print(
+        "[PASS] C_11^3 physical base: 302 typed entries (282 distinct words) "
+        "across 9 active types, 0 inside or cross conflicts"
+    )
     return w0
 
 
@@ -186,9 +194,11 @@ def verify_base_c13():
     assert {k: w0[k] for k in range(58) if w0[k]} == {
         1: 58136, 3: 1859, 5: 1521, 9: 60502, 17: 1014, 23: 1014, 39: 1014, 49: 1014, 57: 1014
     }
+    distinct_syns = len({s for nums in C13_BASE_RAW.values() for s in nums})
+    assert distinct_syns == 746
     print(
-        "[PASS] C_13^6 quotient base: 752 syndromes x 169-word fibers, "
-        "483-element conflict set, 28,078-element complement, 0 conflicts"
+        "[PASS] C_13^6 quotient base: 752 typed syndrome entries (746 distinct syndromes) "
+        "x 169-word fibers, 483-element conflict set, 28,078-element complement, 0 conflicts"
     )
     return w0
 
