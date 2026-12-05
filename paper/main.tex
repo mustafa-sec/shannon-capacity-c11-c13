@@ -226,11 +226,11 @@ All formal proofs live in a zero-dependency Lake project pinned to \path{leanpro
 \item \path{C11C13.lean}: umbrella module importing all five proof modules.
 \end{itemize}
 
-Every numeric enclosure and cross-power comparison is proved directly in the Lean kernel by Boolean reduction via \path{Nat.le_of_ble_eq_true} with \path{exponentiation.threshold} set to \(20{,}000\). Running \path{./verify_all.sh} executes a comment-stripped static scan, runs the standalone zero-dependency Python verifier \path{scripts/verify_witnesses.py} over both JSON witnesses in \path{data/} (comparing selected scalar Lean definitions against the JSON-derived values, while Lean kernel replay checks all rule rows, terminal tuples, and DAG weights directly), runs sequential module builds across all six Lean modules with zero warnings, replays every compiled \texttt{.olean} via \texttt{lake env leanchecker -v}, and checks \texttt{\#print axioms} on all \(11\) headline theorems (Table~\ref{tab:axioms}).
+Every numeric enclosure and cross-power comparison is proved directly in the Lean kernel by Boolean reduction via \path{Nat.le_of_ble_eq_true} with \path{exponentiation.threshold} set to \(20{,}000\). Running \path{./verify_all.sh} executes a comment-stripped static scan, runs the standalone zero-dependency Python verifier \path{scripts/verify_witnesses.py} over both JSON witnesses in \path{data/} (comparing selected scalar Lean definitions against the JSON-derived values, while Lean kernel replay checks all rule rows, terminal tuples, and DAG weights directly), runs sequential module builds across all six Lean modules with zero warnings, replays every compiled \texttt{.olean} via \texttt{lake env leanchecker -v}, and checks \texttt{\#print axioms} on all \(11\) main theorems (Table~\ref{tab:axioms}).
 
 \begin{table}[htbp]
 \centering\small
-\caption{Exact \texttt{\#print axioms} dependencies of all \(11\) headline theorems verified in Lean~4.36.0.}\label{tab:axioms}
+\caption{Exact \texttt{\#print axioms} dependencies of all \(11\) main theorems verified in Lean~4.36.0.}\label{tab:axioms}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Module & Theorem & Axiom dependencies \\

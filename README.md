@@ -40,7 +40,7 @@ With Lean 4.36.0, Lake, Bash, and Python 3.9 or later installed, run from the re
 ./verify_all.sh
 ```
 
-The script performs a comment-stripped static scan for forbidden tokens, runs `scripts/verify_witnesses.py`, runs sequential module builds across all six Lean modules with zero warnings or errors, replays every module and the umbrella module with `lake env leanchecker -v`, and verifies `#print axioms` on all 11 headline theorems (7 axiom-free and 4 depending only on `[propext, Classical.choice, Quot.sound]`). To verify checksums independently, run `shasum -a 256 -c SHA256SUMS.txt`.
+The script performs a comment-stripped static scan for forbidden tokens, runs `scripts/verify_witnesses.py`, runs sequential module builds across all six Lean modules with zero warnings or errors, replays every module and the umbrella module with `lake env leanchecker -v`, and verifies `#print axioms` on all 11 main theorems (7 axiom-free and 4 depending only on `[propext, Classical.choice, Quot.sound]`). To verify checksums independently, run `shasum -a 256 -c SHA256SUMS.txt`.
 
 ## Attribution and citation
 
